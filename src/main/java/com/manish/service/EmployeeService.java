@@ -21,4 +21,10 @@ public interface EmployeeService {
 	Employee getEmployeebyemail(String email);
 	
 	long     countEmployee();
+	
+	Employee getEmployeebyFirstName(String firstName);
+	
+	Employee findEmployeebyphoneNumber(String phoneNumber);
+	
+	
 }

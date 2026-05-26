@@ -71,4 +71,16 @@ public class EmployeeController {
 		long countEmployee = employeeService.countEmployee();
 		return new ResponseEntity<>(countEmployee , HttpStatus.OK);
 	}
+	
+	@GetMapping("firstName/{firstName}")
+	public ResponseEntity<Employee> getbyfirstName(@PathVariable String firstName){
+		Employee emp = employeeService.getEmployeebyFirstName(firstName);
+		return new  ResponseEntity<>(emp,HttpStatus.OK);
+	}
+	
+	@GetMapping("/phoneNumber/{phoneNumber}")
+	public ResponseEntity<Employee>  getbyphoneNumber(@PathVariable String phoneNumber){
+		Employee employeebyphoneNumber = employeeService.findEmployeebyphoneNumber(phoneNumber);
+		return new ResponseEntity<>(employeebyphoneNumber,HttpStatus.OK);
+	}
 }

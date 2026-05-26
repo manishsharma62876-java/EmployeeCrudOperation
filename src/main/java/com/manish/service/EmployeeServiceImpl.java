@@ -76,4 +76,16 @@ public class EmployeeServiceImpl implements EmployeeService {
 		return employeeRepository.count();
 	}
 
+	@Override
+	public Employee getEmployeebyFirstName(String firstName) {
+		Employee findbyfirstName = employeeRepository.findByFirstName(firstName).orElseThrow(() -> new RuntimeException("first not there ..::"+firstName));
+		return findbyfirstName;
+	}
+
+	@Override
+	public Employee findEmployeebyphoneNumber(String phoneNumber) {
+		Employee phone = employeeRepository.findByphoneNumber(phoneNumber).orElseThrow(() -> new RuntimeException("phone number is not there::"+phoneNumber));
+		return phone;
+	}
+
 }
